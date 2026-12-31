@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Now Bar</string>
+    <string name="accessibility_service_label">Now Bar Overlay</string>
+    <string name="accessibility_service_description">Displays the interactive Now Bar capsule on your lock screen and while unlocked for media controls, live timers, maps, sports, and Daily Brief.</string>
+    <string name="notification_listener_label">Now Bar Live Activities</string>
+</resources>

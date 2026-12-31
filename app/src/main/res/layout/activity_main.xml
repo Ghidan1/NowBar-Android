@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090D16"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_nowbar_launcher" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Now Bar"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lock Screen &amp; Floating Live Hub"
+                    android:textColor="#94A3B8"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Permissions Checklist Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_nowbar_expanded"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="1. SETUP &amp; PERMISSIONS"
+                android:textColor="#7DD3FC"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="Android 15 / ColorOS 15 tip: if Accessibility is greyed out, open App Info → ⋮ (top right) → Allow restricted settings."
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAccessibility"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:text="Overlay Service (Accessibility)"
+                android:textColor="#F8FAFC"
+                app:backgroundTint="#1E293B"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNotificationAccess"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:text="Media &amp; Live Notifications Access"
+                android:textColor="#F8FAFC"
+                app:backgroundTint="#1E293B"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCalendar"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="start|center_vertical"
+                android:text="Calendar Access (Daily Brief Events)"
+                android:textColor="#F8FAFC"
+                app:backgroundTint="#1E293B"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBattery"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:text="Allow Background Activity (ColorOS)"
+                android:textColor="#F8FAFC"
+                app:backgroundTint="#1E293B"
+                app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <!-- Display & Mode Toggles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_nowbar_expanded"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="2. FEATURES &amp; DISPLAY"
+                android:textColor="#7DD3FC"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enable Now Bar"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swLockScreen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Show on Lock Screen (bottom pill)"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swUnlocked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Show while Unlocked (top floating pill)"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swDailyBrief"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Show Daily Brief (Weather, Battery, Events)"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAllOngoing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Include All Ongoing Notifications"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swDemoMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Demo Mode (Preview Maps, Sports, Timer &amp; Music)"
+                android:textColor="#38BDF8" />
+        </LinearLayout>
+
+        <!-- Position & Weather City Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_nowbar_expanded"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:letterSpacing="0.08"
+                android:text="3. POSITION &amp; WEATHER"
+                android:textColor="#7DD3FC"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLockOffsetLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lock Screen Height (above fingerprint): 165 dp"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp" />
+
+            <SeekBar
+                android:id="@+id/seekLockOffset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:max="260"
+                android:progress="125" />
+
+            <TextView
+                android:id="@+id/tvUnlockedOffsetLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unlocked Top Offset: 44 dp"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp" />
+
+            <SeekBar
+                android:id="@+id/seekUnlockedOffset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:max="120"
+                android:progress="32" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daily Brief Weather City"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/spinnerCity"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_chip_item"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAppInfo"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Open App Info (for Restricted Settings)"
+                android:textColor="#7DD3FC"
+                app:cornerRadius="14dp"
+                app:strokeColor="#337DD3FC" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NowBar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:statusBarColor">#090D16</item>
+        <item name="android:navigationBarColor">#090D16</item>
+        <item name="android:windowBackground">#090D16</item>
+        <item name="colorPrimary">#60A5FA</item>
+        <item name="colorSecondary">#38BDF8</item>
+    </style>
+</resources>
