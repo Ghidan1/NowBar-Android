@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 enum class ActivityCategory(val emoji: String, val accentColor: Int) {
+    MESSAGE("💬", 0xFF22C55E.toInt()),
     TIMER("⏱", 0xFFF59E0B.toInt()),
     NAVIGATION("🧭", 0xFF10B981.toInt()),
     SPORTS("⚽", 0xFFEF4444.toInt()),

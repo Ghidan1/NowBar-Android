@@ -17,6 +17,7 @@ data class PrefsSnapshot(
     val showOnLockScreen: Boolean = true,
     val showWhileUnlocked: Boolean = true,
     val showDailyBrief: Boolean = true,
+    val showMessages: Boolean = true,
     val demoMode: Boolean = false,
     val allOngoingNotifications: Boolean = false,
     val lockScreenBottomOffsetDp: Int = 165,
@@ -46,6 +47,7 @@ object NowBarPrefs {
             showOnLockScreen = sp.getBoolean("showOnLockScreen", true),
             showWhileUnlocked = sp.getBoolean("showWhileUnlocked", true),
             showDailyBrief = sp.getBoolean("showDailyBrief", true),
+            showMessages = sp.getBoolean("showMessages", true),
             demoMode = sp.getBoolean("demoMode", false),
             allOngoingNotifications = sp.getBoolean("allOngoingNotifications", false),
             lockScreenBottomOffsetDp = sp.getInt("lockScreenBottomOffsetDp", 165),
@@ -63,6 +65,7 @@ object NowBarPrefs {
             .putBoolean("showOnLockScreen", updated.showOnLockScreen)
             .putBoolean("showWhileUnlocked", updated.showWhileUnlocked)
             .putBoolean("showDailyBrief", updated.showDailyBrief)
+            .putBoolean("showMessages", updated.showMessages)
             .putBoolean("demoMode", updated.demoMode)
             .putBoolean("allOngoingNotifications", updated.allOngoingNotifications)
             .putInt("lockScreenBottomOffsetDp", updated.lockScreenBottomOffsetDp)

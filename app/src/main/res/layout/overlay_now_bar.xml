@@ -331,7 +331,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:text="Swipe pill left/right to switch  •  Tap outside to close"
+            android:text="Swipe pill up/down to flip  •  Tap outside to close"
             android:textColor="#64748B"
             android:textSize="10sp" />
     </LinearLayout>

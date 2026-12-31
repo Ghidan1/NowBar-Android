@@ -108,6 +108,7 @@ class MainActivity : AppCompatActivity() {
         val swLockScreen = findViewById<SwitchMaterial>(R.id.swLockScreen)
         val swUnlocked = findViewById<SwitchMaterial>(R.id.swUnlocked)
         val swDailyBrief = findViewById<SwitchMaterial>(R.id.swDailyBrief)
+        val swMessages = findViewById<SwitchMaterial>(R.id.swMessages)
         val swAllOngoing = findViewById<SwitchMaterial>(R.id.swAllOngoing)
         val swDemoMode = findViewById<SwitchMaterial>(R.id.swDemoMode)
 
@@ -115,6 +116,7 @@ class MainActivity : AppCompatActivity() {
         swLockScreen.isChecked = prefs.showOnLockScreen
         swUnlocked.isChecked = prefs.showWhileUnlocked
         swDailyBrief.isChecked = prefs.showDailyBrief
+        swMessages.isChecked = prefs.showMessages
         swAllOngoing.isChecked = prefs.allOngoingNotifications
         swDemoMode.isChecked = prefs.demoMode
 
@@ -129,6 +131,9 @@ class MainActivity : AppCompatActivity() {
         }
         swDailyBrief.setOnCheckedChangeListener { _, checked ->
             NowBarPrefs.update(this) { it.copy(showDailyBrief = checked) }
+        }
+        swMessages.setOnCheckedChangeListener { _, checked ->
+            NowBarPrefs.update(this) { it.copy(showMessages = checked) }
         }
         swAllOngoing.setOnCheckedChangeListener { _, checked ->
             NowBarPrefs.update(this) { it.copy(allOngoingNotifications = checked) }

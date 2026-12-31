@@ -158,23 +158,35 @@ class NowBarNotificationListener : NotificationListenerService() {
             emptyArray()
         }
 
-        val showAllOngoing = NowBarPrefs.state.value.allOngoingNotifications
+        val prefs = NowBarPrefs.state.value
+        val showAllOngoing = prefs.allOngoingNotifications
+        val showMessages = prefs.showMessages
         val items = mutableListOf<LiveActivityItem>()
+        val timeFmt = java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault())
 
-        for (sbn in sbns) {
+        // Sort newest first so latest WhatsApp / live updates appear at the top
+        val sortedSbns = sbns.sortedByDescending { it.postTime }
+
+        for (sbn in sortedSbns) {
             if (sbn.packageName == packageName) continue
             val n = sbn.notification ?: continue
             val extras = n.extras ?: continue
 
             // Skip media-style notifications (handled via MediaSessionManager)
             if (extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) continue
+            // Skip group summary headers (e.g. "3 new messages from 2 chats")
+            if ((n.flags and Notification.FLAG_GROUP_SUMMARY) != 0) continue
 
             val isOngoing = (n.flags and Notification.FLAG_ONGOING_EVENT) != 0 || sbn.isOngoing
             val usesChronometer = extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER, false)
             val category = classifyNotification(sbn.packageName, n, usesChronometer)
 
-            if (!showAllOngoing && !isOngoing && category == ActivityCategory.GENERAL) continue
-            if (!isOngoing && !usesChronometer && category != ActivityCategory.SPORTS) continue
+            val isMessage = category == ActivityCategory.MESSAGE
+            if (isMessage && !showMessages) continue
+            if (!isMessage) {
+                if (!showAllOngoing && !isOngoing && category == ActivityCategory.GENERAL) continue
+                if (!isOngoing && !usesChronometer && category != ActivityCategory.SPORTS) continue
+            }
 
             val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()?.trim().orEmpty()
             val text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.trim().orEmpty()
@@ -183,6 +195,11 @@ class NowBarNotificationListener : NotificationListenerService() {
 
             val firstAction = n.actions?.firstOrNull()
             val isCountDown = extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN, false)
+            val badge = when {
+                isMessage && sbn.postTime > 0L -> timeFmt.format(java.util.Date(sbn.postTime))
+                subText.isNotBlank() -> subText.take(16)
+                else -> ""
+            }
 
             items.add(
                 LiveActivityItem(
@@ -190,7 +207,7 @@ class NowBarNotificationListener : NotificationListenerService() {
                     category = category,
                     title = title.ifBlank { text },
                     subtitle = if (title.isNotBlank()) text.ifBlank { subText } else subText,
-                    badgeText = subText.take(16),
+                    badgeText = badge,
                     packageName = sbn.packageName,
                     contentIntent = n.contentIntent,
                     primaryActionLabel = firstAction?.title?.toString(),
@@ -202,7 +219,7 @@ class NowBarNotificationListener : NotificationListenerService() {
             )
         }
 
-        LiveActivityRepository.updateActivities(items.take(6))
+        LiveActivityRepository.updateActivities(items.take(8))
     }
 
     private fun classifyNotification(
@@ -212,6 +229,11 @@ class NowBarNotificationListener : NotificationListenerService() {
     ): ActivityCategory {
         val p = pkg.lowercase()
         return when {
+            p.contains("whatsapp") || p.contains("telegram") || p.contains("facebook.orca") ||
+                p.contains("messaging") || p.contains(".mms") || p.contains("instagram") ||
+                p.contains("signal") || p.contains("viber") ||
+                n.category == Notification.CATEGORY_MESSAGE ->
+                ActivityCategory.MESSAGE
             p.contains("maps") || p.contains("waze") || n.category == Notification.CATEGORY_NAVIGATION ->
                 ActivityCategory.NAVIGATION
             p.contains("clock") || p.contains("deskclock") || p.contains("alarm") || p.contains("timer") ->

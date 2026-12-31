@@ -183,7 +183,7 @@ class NowBarOverlayService : AccessibilityService() {
             }
         }
 
-        // Swipe left/right or tap on the pill
+        // Swipe up/down (Samsung Now Bar style) or left/right to flip cards, tap to expand
         val pillContainer = view.findViewById<View>(R.id.pillContainer)
         var downX = 0f
         var downY = 0f
@@ -198,14 +198,30 @@ class NowBarOverlayService : AccessibilityService() {
                     val dx = event.rawX - downX
                     val dy = event.rawY - downY
                     val cards = buildPillCards()
-                    if (abs(dx) > dp(36) && abs(dx) > abs(dy)) {
+                    val threshold = dp(28)
+                    val isVerticalSwipe = abs(dy) > threshold && abs(dy) >= abs(dx)
+                    val isHorizontalSwipe = abs(dx) > threshold && abs(dx) > abs(dy)
+
+                    if (isVerticalSwipe) {
                         if (cards.size > 1) {
-                            currentCardIndex = if (dx < 0) {
+                            val next = dy < 0
+                            currentCardIndex = if (next) {
                                 (currentCardIndex + 1) % cards.size
                             } else {
                                 (currentCardIndex - 1 + cards.size) % cards.size
                             }
-                            animatePillSwitch(pillContainer, dx < 0)
+                            animatePillFlipVertical(pillContainer, next)
+                            renderOverlay(cards)
+                        }
+                    } else if (isHorizontalSwipe) {
+                        if (cards.size > 1) {
+                            val next = dx < 0
+                            currentCardIndex = if (next) {
+                                (currentCardIndex + 1) % cards.size
+                            } else {
+                                (currentCardIndex - 1 + cards.size) % cards.size
+                            }
+                            animatePillSwitch(pillContainer, next)
                             renderOverlay(cards)
                         }
                     } else if (abs(dx) < dp(16) && abs(dy) < dp(16)) {
@@ -317,6 +333,21 @@ class NowBarOverlayService : AccessibilityService() {
             .translationX(0f)
             .alpha(1f)
             .setDuration(180)
+            .start()
+    }
+
+    private fun animatePillFlipVertical(target: View, swipeUp: Boolean) {
+        val shiftY = if (swipeUp) dp(18).toFloat() else -dp(18).toFloat()
+        target.translationY = shiftY
+        target.scaleX = 0.94f
+        target.scaleY = 0.94f
+        target.alpha = 0.55f
+        target.animate()
+            .translationY(0f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .alpha(1f)
+            .setDuration(200)
             .start()
     }
 

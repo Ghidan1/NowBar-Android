@@ -172,6 +172,13 @@
                 android:textColor="#F8FAFC" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swMessages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Show Messages (WhatsApp, SMS, Telegram)"
+                android:textColor="#F8FAFC" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/swAllOngoing"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
